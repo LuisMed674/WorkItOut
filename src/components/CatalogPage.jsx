@@ -8,9 +8,9 @@ export default function CatalogPage({ onBack }) {
   return (
     <section className="page catalog">
       <div className="page-header">
-        <button className="back-btn" onClick={onBack}><i className="bi bi-arrow-left" /> Back to Log</button>
+        <button className="back-btn" onClick={onBack}><i className="bi bi-arrow-left" /> Back to Hub</button>
         <div className="title-block">
-          <h2><i className="bi bi-grid me-2" style={{ color: 'var(--gold)' }} />Exercise Catalog</h2>
+          <h2><i className="bi bi-grid me-2" style={{ color: 'var(--accent)' }} />Exercise Catalog</h2>
           <p>Browse exercises by target muscle group</p>
         </div>
       </div>
@@ -27,7 +27,7 @@ export default function CatalogPage({ onBack }) {
         <div className="catalog-section" key={muscle}>
           <div className="catalog-section-header">
             <span className="catalog-section-title">
-              <i className={`bi bi-${icon} me-2`} style={{ color: 'var(--gold)', fontSize: 18, verticalAlign: 'middle' }} />{muscle}
+              <i className={`bi bi-${icon} me-2`} style={{ color: 'var(--accent)', fontSize: 18, verticalAlign: 'middle' }} />{muscle}
             </span>
             <span className="catalog-section-count">{items.length} exercises</span>
             <div className="catalog-section-line" />

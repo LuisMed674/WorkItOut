@@ -37,16 +37,16 @@ export default function WeightPage({ entries, setEntries, onBack }) {
         labels: visible.map((e) => e.date),
         datasets: [{
           data: visible.map((e) => conv(e.valueLbs)),
-          borderColor: '#F0B429', backgroundColor: 'rgba(240,180,41,.1)',
-          fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: '#F0B429',
+          borderColor: '#A855F7', backgroundColor: 'rgba(168,85,247,.15)',
+          fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: '#A855F7',
         }],
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#8892A4' }, grid: { color: '#2C313A' } },
-          y: { ticks: { color: '#8892A4' }, grid: { color: '#2C313A' } },
+          x: { ticks: { color: '#9A92B0' }, grid: { color: '#2A2438' } },
+          y: { ticks: { color: '#9A92B0' }, grid: { color: '#2A2438' } },
         },
       },
     });
@@ -81,9 +81,9 @@ export default function WeightPage({ entries, setEntries, onBack }) {
   return (
     <section className="page">
       <div className="page-header">
-        <button className="back-btn" onClick={onBack}><i className="bi bi-arrow-left" /> Back to Log</button>
+        <button className="back-btn" onClick={onBack}><i className="bi bi-arrow-left" /> Back to Hub</button>
         <div className="title-block">
-          <h2><i className="bi bi-graph-up-arrow me-2" style={{ color: 'var(--gold)' }} />Weight Tracker</h2>
+          <h2><i className="bi bi-graph-up-arrow me-2" style={{ color: 'var(--accent)' }} />Weight Tracker</h2>
           <p>Log your weight and track your progress over time</p>
         </div>
       </div>
@@ -117,7 +117,7 @@ export default function WeightPage({ entries, setEntries, onBack }) {
       </div>
 
       <div className="wt-log-card">
-        <div className="wt-log-title"><i className="bi bi-plus-circle me-2" style={{ color: 'var(--gold)' }} />Log Weight</div>
+        <div className="wt-log-title"><i className="bi bi-plus-circle me-2" style={{ color: 'var(--accent)' }} />Log Weight</div>
         <div className="wt-log-row">
           <div className="wt-field"><label className="form-label">Date</label>
             <input type="date" className="form-control" value={date} onChange={(e) => setDate(e.target.value)} /></div>

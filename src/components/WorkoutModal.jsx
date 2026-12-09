@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Modal } from 'react-bootstrap';
-import { MUSCLE_OPTIONS } from '../data/catalog';
+import { CATALOG, MUSCLE_OPTIONS } from '../data/catalog';
+
+const EXERCISE_NAMES = [...new Set(CATALOG.flatMap((c) => c.items.map((i) => i[0])))];
 
 const blank = () => ({ reps: '', weight: '' });
 
@@ -19,10 +21,16 @@ export default function WorkoutModal({ show, dateStr, workout, onClose, onSave }
       : [blank()]);
   }, [show, workout]);
 
+  const onName = (v) => {
+    setName(v);
+    const hit = CATALOG.find((c) => c.items.some((i) => i[0].toLowerCase() === v.trim().toLowerCase()));
+    if (hit && !muscle) setMuscle(hit.muscle);
+  };
+
   const setField = (i, k, v) => setSets(sets.map((s, j) => (j === i ? { ...s, [k]: v } : s)));
 
   const save = () => {
-    if (!name.trim()) return alert('Please enter a workout name.');
+    if (!name.trim()) return alert('Please enter an exercise name.');
     const clean = sets
       .filter((s) => s.reps !== '' || s.weight !== '')
       .map((s) => ({ reps: parseInt(s.reps, 10) || 1, weight: s.weight === '' ? null : Number(s.weight) }));
@@ -32,14 +40,15 @@ export default function WorkoutModal({ show, dateStr, workout, onClose, onSave }
   return (
     <Modal show={show} onHide={onClose} centered size="lg">
       <Modal.Header closeButton closeVariant="white">
-        <Modal.Title>{workout ? 'Edit Workout' : 'Log Workout'}</Modal.Title>
+        <Modal.Title>{workout ? 'Edit Exercise' : 'Add Exercise'}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <div className="row g-3">
           <div className="col-md-7">
-            <label className="form-label">Workout Name</label>
-            <input className="form-control" placeholder="e.g. Barbell Back Squat" value={name}
-              onChange={(e) => setName(e.target.value)} />
+            <label className="form-label">Exercise Name</label>
+            <input className="form-control" placeholder="e.g. Barbell Back Squat" value={name} list="exercise-names"
+              onChange={(e) => onName(e.target.value)} />
+            <datalist id="exercise-names">{EXERCISE_NAMES.map((n) => <option key={n} value={n} />)}</datalist>
           </div>
           <div className="col-md-5">
             <label className="form-label">Target Muscle Group</label>
